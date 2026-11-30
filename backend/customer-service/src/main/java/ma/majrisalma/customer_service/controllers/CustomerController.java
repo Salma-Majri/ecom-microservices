@@ -24,7 +24,7 @@ public class CustomerController {
 
     @GetMapping("/{id}")
     public Customer getCustomerById(@PathVariable Long id) {
-        return customerRepository.findById(id).orElse(null);
+        return customerRepository.findById(String.valueOf(id)).orElse(null);
     }
 
     @PostMapping
@@ -34,6 +34,6 @@ public class CustomerController {
 
     @DeleteMapping("/{id}")
     public void deleteCustomer(@PathVariable Long id) {
-        customerRepository.deleteById(id);
+        customerRepository.deleteById(String.valueOf(id));
     }
 }
