@@ -12,4 +12,4 @@ build/
 
 # Divers
 .env
-.DS_Store
+.DS_Store"out/" 
