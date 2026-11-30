@@ -1,25 +1,28 @@
 package ma.majrisalma.order_service.entities;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
+import ma.majrisalma.order_service.enums.OrderStatus;
 
-import java.util.Date;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "orders")
-@Data @NoArgsConstructor @AllArgsConstructor @Builder
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
 public class Order {
     @Id
     private String id;
-    private Date date;
+    private String customerId;
+    private LocalDate orderDate;
+    private LocalDate deliveryDate;
+    private String deliveryAddress;
+
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
-    private String customerId;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
-    private List<OrderItem> orderItems;
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @Builder.Default
+    private List<OrderLine> lines = new ArrayList<>();
 }
