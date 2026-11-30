@@ -1,0 +1,15 @@
+# Java / Maven
+target/
+*.class
+.idea/
+*.iml
+
+# Node / Angular / React
+node_modules/
+dist/
+build/
+.angular/
+
+# Divers
+.env
+.DS_Store
